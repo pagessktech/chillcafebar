@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chill Cafe Bar - Donde cada sorbo cuenta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a; /* Negro para el texto principal */
+
+            /* --- Fondo de Gradiente Animado --- */
+            background: linear-gradient(270deg, #f5f1e9, #e8e2d6, #f5f1e9);
+            background-size: 600% 600%;
+            animation: gradientAnimation 16s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Color personalizado para Tailwind */
+        .bg-cream {
+            background-color: #F5F1E9;
+        }
+        .text-coffee-dark {
+            color: #1a1a1a;
+        }
+        .border-coffee-dark {
+            border-color: #1a1a1a;
+        }
+        .hover-bg-coffee-dark:hover {
+            background-color: #1a1a1a;
+            color: #F5F1E9;
+        }
+        .bg-instagram {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+        .gallery-img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Animación de aparición suave --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-coffee-dark">
+
+    <!-- Header y Navegación -->
+    <header class="fixed w-full bg-cream/80 backdrop-blur-sm z-10 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757438331/logo_g6ihnx.png" alt="Logo de Chill Cafe Bar" class="h-12 w-auto"></a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#nosotros" class="hover:underline underline-offset-4">Nosotros</a>
+                <a href="#menu" class="hover:underline underline-offset-4">Menú</a>
+                <a href="#galeria" class="hover:underline underline-offset-4">Galería</a>
+                <a href="#gemini" class="hover:underline underline-offset-4">Inspiración</a>
+                <a href="#horarios" class="hover:underline underline-offset-4">Horarios</a>
+                <a href="#ubicacion" class="hover:underline underline-offset-4">Ubicación</a>
+                <a href="#contacto" class="hover:underline underline-offset-4">Contacto</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 bg-cream/95">
+            <a href="#nosotros" class="block py-2">Nosotros</a>
+            <a href="#menu" class="block py-2">Menú</a>
+            <a href="#galeria" class="block py-2">Galería</a>
+            <a href="#gemini" class="block py-2">Inspiración</a>
+            <a href="#horarios" class="block py-2">Horarios</a>
+            <a href="#ubicacion" class="block py-2">Ubicación</a>
+            <a href="#contacto" class="block py-2">Contacto</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Hero con Video de Fondo -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden text-white">
+            <!-- Overlay oscuro para mejorar legibilidad -->
+            <div class="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-10"></div>
+            
+            <!-- Video de fondo -->
+            <video autoplay loop muted playsinline class="absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none -translate-x-1/2 -translate-y-1/2 z-0">
+                <source src="https://res.cloudinary.com/dgyjeotoa/video/upload/v1757441422/mp4_nmbl5u.mp4" type="video/mp4">
+                Tu navegador no soporta la etiqueta de video.
+            </video>
+            
+            <!-- Contenido de la sección -->
+            <div class="relative z-20 container mx-auto px-6 text-center">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-5xl md:text-7xl font-bold leading-tight mb-4">Chill</h2>
+                    <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Un espacio para pausar, disfrutar y conectar.</p>
+                    <a href="#menu" class="inline-block bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white hover:text-coffee-dark transition-colors duration-300">Descubrí nuestro menú</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Nosotros -->
+        <section id="nosotros" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757439435/img_6_xcvnxk.jpg" alt="Imagen del interior del café-bar" class="rounded-lg shadow-xl w-full">
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h3 class="text-3xl md:text-4xl font-bold mb-4">Nuestra Filosofía</h3>
+                            <p class="mb-4">
+                                En Chill, creemos en la simplicidad bien hecha. Seleccionamos los mejores granos de café de origen y los preparamos con dedicación para que disfrutes de una experiencia única.
+                            </p>
+                            <p class="mb-6">
+                                Más que un lugar, somos una experiencia. Un refugio urbano diseñado para que cada visita sea un momento especial.
+                            </p>
+                            <div class="mt-6 flex items-center justify-center md:justify-start gap-3 bg-cream/60 p-4 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-coffee-dark"><path d="M12 2c-3.31 0-6 2.69-6 6 0 2.22 1.21 4.15 3 5.19V19c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-5.81c1.79-1.04 3-2.97 3-5.19 0-3.31-2.69-6-6-6zm-2.5 7.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                                <p class="font-semibold">¡Somos Pet Friendly! Tu mascota es bienvenida.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Menú -->
+        <section id="menu" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                 <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Mirá Nuestro Menú</h3>
+                        <p class="max-w-2xl mx-auto mb-8">
+                            Disfrutá de nuestros sabores donde quieras. Encontrá el menú completo y hacé tu pedido a través de PedidosYa.
+                        </p>
+                        <a href="https://www.pedidosya.com.ar/restaurantes/ezeiza/chill-cafe-e77b96ec-69e5-46ae-b662-16f6bab6bf95-menu" target="_blank" rel="noopener noreferrer" class="inline-block bg-transparent border-2 border-coffee-dark text-coffee-dark font-bold py-3 px-8 rounded-full hover-bg-coffee-dark transition-colors duration-300">
+                            Ver Menú en PedidosYa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Galería -->
+        <section id="galeria" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                 <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Nuestros Momentos</h3>
+                        <p class="text-lg">Un vistazo a la experiencia Chill Cafe Bar.</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <div class="overflow-hidden rounded-lg shadow-lg"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757439435/img_2_lhya79.jpg" alt="Café y medialunas en Chill Cafe Bar" class="w-full h-full gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg shadow-lg"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757439435/img_3_owyrdv.jpg" alt="Tostado en Chill Cafe Bar" class="w-full h-full gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg shadow-lg"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757439435/img_5_bawgrl.jpg" alt="Variedad de postres" class="w-full h-full gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg shadow-lg"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757439435/img_4_u7kygl.jpg" alt="Taza de café decorada" class="w-full h-full gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg shadow-lg"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757439435/img_1_vz55ra.jpg" alt="Interior del local Chill Cafe Bar" class="w-full h-full gallery-img"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección Gemini: Tu Momento Chill -->
+        <section id="gemini" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                 <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Tu Momento Chill</h3>
+                        <p class="max-w-2xl mx-auto mb-8">
+                            ¿Necesitás una pausa? Dejá que la inspiración llegue con tu café. Generá un poema único para acompañar tu momento.
+                        </p>
+                        <button id="generate-poem-btn" class="inline-block bg-transparent border-2 border-coffee-dark text-coffee-dark font-bold py-3 px-8 rounded-full hover-bg-coffee-dark transition-colors duration-300 disabled:opacity-50">
+                            Generar Poema
+                        </button>
+                        <div id="poem-container" class="mt-8 min-h-[150px] flex items-center justify-center">
+                             <div id="poem-result" class="text-lg italic text-left max-w-md mx-auto hidden whitespace-pre-wrap p-6 bg-cream/70 rounded-lg"></div>
+                             <div id="poem-loader" class="hidden">
+                                <svg class="animate-spin h-8 w-8 text-coffee-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                             </div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Sección Horarios -->
+        <section id="horarios" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-8">Nuestros Horarios</h3>
+                        <div class="text-lg space-y-4">
+                            <p><strong class="font-bold block">Lunes a Viernes:</strong> 7:00 a 14:30 y 16:00 a 20:00 hs.</p>
+                            <p><strong class="font-bold block">Sábados:</strong> 8:00 a 13:00 y 16:00 a 20:00 hs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Ubicación -->
+        <section id="ubicacion" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Nuestra Ubicación</h3>
+                        <p class="text-lg mb-8">
+                            Av. Conquista del Desierto 454, Ezeiza, Buenos Aires
+                        </p>
+                    </div>
+                    <div class="mt-8 rounded-lg shadow-xl overflow-hidden">
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3275.589882255866!2d-58.5255456847648!3d-34.81604198040528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcd0e0b38870ed%3A0x6e1b0b0aee7a2a0!2sAv.%20Conquista%20del%20Desierto%20454%2C%20B1804BJJ%20Ezeiza%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1663000000000!5m2!1ses-419!2sar" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto" class="py-10 md:py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                 <div class="bg-cream/80 backdrop-blur-sm rounded-xl shadow-lg p-8 md:p-12 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Te esperamos</h3>
+                        <p class="text-lg mb-8">
+                            Visitanos y viví la experiencia Chill. ¡Seguinos en nuestras redes!
+                        </p>
+                        <a href="https://www.instagram.com/chillcafebar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-transparent border-2 border-coffee-dark text-coffee-dark font-bold py-3 px-8 rounded-full hover-bg-coffee-dark transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44c0-.795-.645-1.44-1.441-1.44z"/></svg>
+                            @chillcafebar
+                        </a>
+                    </div>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botón Flotante Instagram -->
+    <a href="https://www.instagram.com/chillcafebar" target="_blank" rel="noopener noreferrer" class="fixed bottom-8 right-8 bg-instagram text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:opacity-90 transition-opacity z-20">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44c0-.795-.645-1.44-1.441-1.44z"/></svg>
+    </a>
+
+    <!-- Footer -->
+    <footer class="border-t border-coffee-dark/20 py-8">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>&copy; 2025 Chill Cafe Bar. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Script para menú móvil
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+            const mobileLinks = document.querySelectorAll('#mobile-menu a');
+            mobileLinks.forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); }); });
+
+            // Script para animación de aparición suave
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(section => { observer.observe(section); });
+
+            // --- Script para la función de Gemini ---
+            const generateBtn = document.getElementById('generate-poem-btn');
+            const poemResultEl = document.getElementById('poem-result');
+            const poemLoaderEl = document.getElementById('poem-loader');
+
+            // Función para el efecto de tipeo
+            function typewriterEffect(element, text, speed = 40) {
+                element.innerHTML = "";
+                element.classList.remove('hidden');
+                let i = 0;
+                
+                function typing() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(typing, speed);
+                    } else {
+                         generateBtn.disabled = false;
+                    }
+                }
+                typing();
+            }
+
+            generateBtn.addEventListener('click', async () => {
+                poemResultEl.classList.add('hidden');
+                poemLoaderEl.classList.remove('hidden');
+                generateBtn.disabled = true;
+
+                const apiKey = "AIzaSyBZURgEpptRnbuZ1ENLi7PttaKWpAnSb9E"; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const prompt = "Escribe un poema corto de 4 a 6 versos, que inspire tranquilidad y a disfrutar de un buen café. Usa un tono amigable y cercano, como si se lo contaras a un amigo en Argentina. No incluyas un título.";
+
+                const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) { throw new Error(`Error en la solicitud: ${response.status}`); }
+
+                    const result = await response.json();
+                    const poemText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    poemLoaderEl.classList.add('hidden');
+
+                    if (poemText) {
+                        typewriterEffect(poemResultEl, poemText.trim());
+                    } else {
+                        poemResultEl.innerText = 'No se pudo generar un poema. Intentá de nuevo.';
+                        poemResultEl.classList.remove('hidden');
+                        generateBtn.disabled = false;
+                    }
+                } catch (error) {
+                    console.error("Error al generar el poema:", error);
+                    poemLoaderEl.classList.add('hidden');
+                    poemResultEl.innerText = 'Hubo un problema al generar el poema. Verificá la API Key o intentá más tarde.';
+                    poemResultEl.classList.remove('hidden');
+                    generateBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
